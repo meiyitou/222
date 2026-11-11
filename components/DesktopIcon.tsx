@@ -43,6 +43,7 @@ const DesktopIcon: React.FC<DesktopIconProps> = ({ project, canDrag, onClick, on
 
   // Logic to determine the display thumbnail
   const getDisplayThumbnail = () => {
+    if (project.desktopThumbnail) return project.desktopThumbnail;
     if (project.gallery && project.gallery.length > 0) {
       const firstImage = project.gallery.find(m => m.type === 'image');
       if (firstImage) return firstImage.url;
@@ -98,6 +99,7 @@ const DesktopIcon: React.FC<DesktopIconProps> = ({ project, canDrag, onClick, on
             src={displaySrc} 
             alt={project.title} 
             className="desktop-icon-image max-w-full max-h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)] pointer-events-none select-none"
+            style={project.desktopThumbnail ? { objectFit: 'contain' } : undefined}
             draggable={false}
           />
         </div>

@@ -10,6 +10,7 @@ export interface Project {
   category: string; // e.g., "Various artists", "Music Video"
   description: string;
   thumbnail: string;
+  desktopThumbnail?: string;
   previewImage: string;
   videoUrl?: string;
   gallery?: MediaItem[]; // Support for multiple media items

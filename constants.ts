@@ -96,6 +96,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'dubhe',
     title: 'DUBHE',
+    desktopThumbnail: '/desktop-posters/dubhe.webp',
     category: '干就完了',
     description: '东隅已逝，桑榆非晚。.',
     thumbnail: 'https://www.meiyitou.top/wp-content/uploads/2025/11/619941e1ea4a2760cd267dee639ed0d6.jpg',
@@ -302,6 +303,7 @@ export const PROJECTS: Project[] = [
    {
     id: 'merch',
     title: '松酱',
+    desktopThumbnail: '/desktop-posters/songjiang.webp',
     category: '',
     description: '.',
     thumbnail: 'https://www.meiyitou.top/wp-content/uploads/2025/11/04e111279b6baf4a3b9a5f0be6b7fe11-scaled.jpg',
