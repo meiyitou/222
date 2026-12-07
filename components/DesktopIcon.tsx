@@ -99,7 +99,8 @@ const DesktopIcon: React.FC<DesktopIconProps> = ({ project, canDrag, onClick, on
             src={displaySrc} 
             alt={project.title} 
             className="desktop-icon-image max-w-full max-h-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)] pointer-events-none select-none"
-            style={project.desktopThumbnail ? { objectFit: 'contain' } : undefined}
+            style={project.id === 'dubhe' || project.id === 'songjiang' ? { objectFit: 'contain' } : undefined}
+            decoding="async"
             draggable={false}
           />
         </div>

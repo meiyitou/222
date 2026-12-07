@@ -41,7 +41,7 @@ const Window: React.FC<WindowProps> = ({ project, onClose, zIndex = 20, onFocus,
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
 
-  const tracks = [{ title: 'Demo Song', artist: 'Unknown Artist', url: 'https://storage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4', cover: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80' }];
+  const tracks = [{ title: 'Demo Song', artist: 'Unknown Artist', url: '', cover: '/desktop-wallpaper.webp' }];
 
   useEffect(() => {
      if(project?.id === 'localmusic' && audioRef.current) {
@@ -78,7 +78,7 @@ const Window: React.FC<WindowProps> = ({ project, onClose, zIndex = 20, onFocus,
                <div className="relative shrink-0 cursor-pointer group">
                   <div className="w-32 h-32 md:w-40 md:h-40 rounded-full p-[3px] bg-gradient-to-tr from-[#feda75] via-[#fa7e1e] to-[#d62976] group-hover:scale-105 transition-transform">
                     <div className="w-full h-full rounded-full border-[3px] border-white bg-white overflow-hidden">
-                      <img src={project.thumbnail} alt="Profile" className="w-full h-full object-cover" />
+                      <img src={project.desktopThumbnail || project.thumbnail} alt="Profile" className="w-full h-full object-cover" decoding="async" />
                     </div>
                   </div>
                </div>
@@ -126,9 +126,9 @@ const Window: React.FC<WindowProps> = ({ project, onClose, zIndex = 20, onFocus,
               {mediaList.map((item, idx) => (
                  <div key={idx} className="group relative aspect-square bg-gray-100 cursor-pointer overflow-hidden">
                     {item.type === 'video' ? (
-                       <video src={item.url} className="w-full h-full object-cover" />
+                       <video src={item.url} preload="none" className="w-full h-full object-cover" />
                     ) : (
-                       <img src={item.url} alt="Post" className="w-full h-full object-cover" />
+                       <img src={item.url} alt="Post" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                     )}
                     <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-6 text-white font-bold z-10">
                         <div className="flex items-center gap-2"><Heart className="w-5 h-5 fill-white" /><span>{Math.floor(Math.random() * 500) + 120}</span></div>
