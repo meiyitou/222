@@ -45,7 +45,16 @@ const ProjectGallery: React.FC<{ project: Project; media: MediaItem[] }> = ({ pr
       {rows.map(row => <div key={row.join('-')} className={`project-gallery-row ${row.length === 2 ? 'project-gallery-pair' : ''}`}>
         {row.map(index => <figure key={`${index}-${media[index].url}`} className="project-gallery-media" style={{ flexGrow: row.length === 1 ? 1 : (ratios[index] ?? 1) * 100 }}>
           {media[index].type === 'video'
-            ? <video src={media[index].url} controls playsInline preload="none" className="project-gallery-video" aria-label={`${project.title} · 视频 ${index + 1}`} />
+            ? <video
+                src={media[index].url}
+                poster={media[index].poster}
+                controls
+                playsInline
+                preload="none"
+                style={media[index].aspectRatio ? { aspectRatio: media[index].aspectRatio } : undefined}
+                className="project-gallery-video"
+                aria-label={`${project.title} · 视频 ${index + 1}`}
+              />
             : <GalleryImage item={media[index]} index={index} title={project.title} onRatio={saveRatio} />}
           <figcaption className="gallery-caption"><span>{String(index + 1).padStart(2, '0')} <span className="gallery-caption-total">/ {String(media.length).padStart(2, '0')}</span></span><span>{media[index].type === 'video' ? '动态影像 · MOTION' : '静止画面 · STILL'}</span></figcaption>
         </figure>)}

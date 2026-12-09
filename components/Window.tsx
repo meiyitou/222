@@ -126,7 +126,7 @@ const Window: React.FC<WindowProps> = ({ project, onClose, zIndex = 20, onFocus,
               {mediaList.map((item, idx) => (
                  <div key={idx} className="group relative aspect-square bg-gray-100 cursor-pointer overflow-hidden">
                     {item.type === 'video' ? (
-                       <video src={item.url} preload="none" className="w-full h-full object-cover" />
+                       <video src={item.url} poster={item.poster} preload="none" className="w-full h-full object-cover" />
                     ) : (
                        <img src={item.url} alt="Post" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                     )}

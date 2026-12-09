@@ -2,6 +2,8 @@
 export interface MediaItem {
   type: 'image' | 'video';
   url: string;
+  poster?: string;
+  aspectRatio?: string;
 }
 
 export interface Project {
